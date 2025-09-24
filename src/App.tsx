@@ -1,8 +1,13 @@
 import './App.css'
 import type { User } from './types/user'
-import Greeting from './components/Greeting'
+import { Greeting, LoginForm } from './components'
+import usePosts from './hooks/usePosts'
+import { Post } from './types/api';
 
 function App() {
+
+  const {posts, loading} = usePosts()
+
   const yan:User = {
     id: 1,
     name: "기마얀",
@@ -28,6 +33,7 @@ function App() {
 
   return (
     <div>
+      <LoginForm />
       <h1>User 정보</h1>
       <ul>
         <li>{yan.id}</li>
